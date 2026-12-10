@@ -1,0 +1,229 @@
+
+    :root {
+      --bg-primary: #FAF9F6;
+      --text-primary: #141414;
+      --rack-gold-1: #9E7E43;
+      --rack-gold-2: #DFC38B;
+      --rack-gold-3: #6B5327;
+      --marble-base: linear-gradient(135deg, #EAE6DF 0%, #D5CFC4 50%, #C2B9AA 100%);
+    }
+
+    html.dark {
+      --bg-primary: #0B0B0D;
+      --text-primary: #F5F4F0;
+      --rack-gold-1: #B8975A;
+      --rack-gold-2: #F5E1B5;
+      --rack-gold-3: #785E2F;
+      --marble-base: linear-gradient(135deg, #242429 0%, #16161A 50%, #0E0E11 100%);
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.4s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .editorial-grain {
+      background-image: radial-gradient(rgba(184, 151, 90, 0.09) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* ==================== استایل رگال معماری لوکس بدون اسکرول ==================== */
+    .architectural-rack-bar {
+      background: linear-gradient(180deg, var(--rack-gold-2) 0%, var(--rack-gold-1) 45%, var(--rack-gold-3) 100%);
+      box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    .architectural-rack-pillar {
+      background: linear-gradient(90deg, var(--rack-gold-3) 0%, var(--rack-gold-2) 40%, var(--rack-gold-1) 75%, var(--rack-gold-3) 100%);
+      box-shadow: 6px 0 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .rack-marble-plinth {
+      background: var(--marble-base);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    /* تاب خوردن فیزیکی پاندولی با اینرسی حول نقطه قلاب روی میله */
+    @keyframes pendulumInertia {
+      0%   { transform: translateY(0px) rotate(0deg) scale(1); }
+      18%  { transform: translateY(-7px) rotate(4.4deg) scale(1.07); }
+      38%  { transform: translateY(-9px) rotate(-3.2deg) scale(1.085); }
+      58%  { transform: translateY(-9px) rotate(2.1deg) scale(1.085); }
+      78%  { transform: translateY(-9px) rotate(-1.1deg) scale(1.085); }
+      92%  { transform: translateY(-9px) rotate(0.45deg) scale(1.085); }
+      100% { transform: translateY(-9px) rotate(0deg) scale(1.085); }
+    }
+
+    /* شناوری لطیف مداوم پس از نشستن انیمیشن پاندولی */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(-9px) rotate(-0.6deg) scale(1.085); }
+      50%      { transform: translateY(-12px) rotate(0.6deg) scale(1.09); }
+    }
+
+    /* پرتو مخروطی اسپات‌لایت از بالای میله روی لباس فعال */
+    @keyframes beamPulse {
+      0%, 100% { opacity: 0.88; transform: translateX(-50%) scaleX(1); }
+      50%      { opacity: 1; transform: translateX(-50%) scaleX(1.06); }
+    }
+
+    .rack-menu-hanger {
+      position: relative;
+      transform-origin: 50% 6px;
+      will-change: transform, opacity, filter;
+      transition:
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.38s ease,
+        filter 0.38s ease;
+    }
+
+    .rack-garment-pivot {
+      transform-origin: 50% 6px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* کم‌رنگ شدن و عقب‌نشینی ظریف سایر لباس‌ها وقتی موس روی یک لباس است */
+    .rack-stage.has-hover .rack-menu-hanger:not(.is-hovered) {
+      opacity: 0.38;
+      filter: saturate(0.55) blur(0.35px);
+    }
+
+    /* باز شدن ملایم لباس‌های مجاور (push-aside / fanning out) در راست‌به‌چپ */
+    .rack-stage.has-hover .rack-menu-hanger.is-prev {
+      transform: translateX(10px) translateY(2px) scale(0.965);
+    }
+
+    .rack-stage.has-hover .rack-menu-hanger.is-next {
+      transform: translateX(-10px) translateY(2px) scale(0.965);
+    }
+
+    .rack-stage.has-hover .rack-menu-hanger.is-far {
+      transform: translateY(3px) scale(0.95);
+    }
+
+    /* حالت فعال و هاورشده روی آیتم انتخاب‌شده */
+    .rack-menu-hanger.is-hovered {
+      z-index: 35;
+      opacity: 1 !important;
+      filter: none !important;
+      transform: translateY(-9px) scale(1.085);
+    }
+
+    .rack-menu-hanger.is-hovered .rack-garment-pivot {
+      animation:
+        pendulumInertia 0.92s cubic-bezier(0.25, 1, 0.5, 1) forwards,
+        gentleFloat 3.2s ease-in-out 0.92s infinite;
+      filter: drop-shadow(0 26px 32px rgba(0, 0, 0, 0.36));
+    }
+
+    /* هاله نوری و پرتو اسپات‌لایت از بالا روی لباس هاورشده */
+    .hanger-spotlight {
+      opacity: 0;
+      left: 50%;
+      top: -10px;
+      width: 128%;
+      height: 82%;
+      transform: translateX(-50%);
+      clip-path: polygon(28% 0%, 72% 0%, 100% 100%, 0% 100%);
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(255, 241, 204, 0.55) 0%, rgba(223, 195, 139, 0.24) 45%, rgba(184, 151, 90, 0.04) 75%, transparent 100%);
+      transition: opacity 0.4s ease;
+    }
+
+    .rack-menu-hanger.is-hovered .hanger-spotlight {
+      opacity: 1;
+      animation: beamPulse 2.8s ease-in-out infinite;
+    }
+
+    /* درخشش هاله نرم پشت لباس */
+    .hanger-aura {
+      opacity: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(223, 195, 139, 0.32) 0%, rgba(184, 151, 90, 0.08) 55%, transparent 75%);
+      transition: opacity 0.42s ease;
+    }
+
+    .rack-menu-hanger.is-hovered .hanger-aura {
+      opacity: 1;
+    }
+
+    /* انعکاس طلایی لطیف روی میله فلزی درست زیر قلاب لباس فعال */
+    .rack-bar-glint {
+      opacity: 0;
+      left: 50%;
+      top: -14px;
+      width: 96px;
+      height: 12px;
+      transform: translateX(-50%) scale(0.75);
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(255, 250, 232, 0.95) 0%, rgba(223, 195, 139, 0.65) 50%, transparent 100%);
+      box-shadow: 0 0 18px rgba(223, 195, 139, 0.85);
+      transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rack-menu-hanger.is-hovered .rack-bar-glint {
+      opacity: 1;
+      transform: translateX(-50%) scale(1.15);
+    }
+
+    /* کارت و برچسب شناور شیشه‌ای (Glassmorphism) دسته‌بندی هنگام Hover */
+    .hanger-category-pill {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        color 0.35s ease,
+        box-shadow 0.4s ease;
+    }
+
+    .hanger-action-row {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(6px);
+      overflow: hidden;
+      transition:
+        max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.32s ease,
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rack-menu-hanger.is-hovered .hanger-category-pill {
+      transform: translateY(-6px) scale(1.03);
+      border-color: rgba(223, 195, 139, 0.75);
+      background: rgba(20, 20, 23, 0.84);
+      color: #FAF9F6;
+      box-shadow:
+        0 18px 34px -8px rgba(0, 0, 0, 0.48),
+        0 0 22px -4px rgba(184, 151, 90, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    html.dark .rack-menu-hanger.is-hovered .hanger-category-pill {
+      background: rgba(184, 151, 90, 0.22);
+      border-color: rgba(223, 195, 139, 0.85);
+      color: #FAF9F6;
+    }
+
+    .rack-menu-hanger.is-hovered .hanger-action-row {
+      max-height: 36px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .rack-menu-hanger.is-hovered .hanger-subtitle-text {
+      color: rgba(250, 249, 246, 0.82);
+    }
+
+    /* انیمیشن ورود صفحات */
+    .page-enter {
+      animation: pageFadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pageFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  
